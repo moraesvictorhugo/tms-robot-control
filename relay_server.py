@@ -40,9 +40,9 @@ app = socketio.ASGIApp(sio)
 
 @sio.event
 def from_neuronavigation(sid, msg):
-    asyncio.create_task(sio.emit("to_robot", msg))
+    asyncio.create_task(sio.emit("to_robot", msg, skip_sid=sid))
     # Also send to the experiment pipeline.
-    asyncio.create_task(sio.emit("to_external_controller", msg))
+    asyncio.create_task(sio.emit("to_external_controller", msg, skip_sid=sid))
     # print("Forwarding neuronavigation -> robot: %s" % str(msg))
 
 
